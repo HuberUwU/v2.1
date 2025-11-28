@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration de Session</title>
+  <link rel="stylesheet" href="css/selection.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <h1>WZVergas Bot Lobby Tool</h1>
+    
+    <div class="config-form">
+      
+      <div class="form-group">
+        <label for="game-selection"><i class="fas fa-gamepad"></i> Juego</label>
+        <div class="mode-cards" id="game-selection-cards">
+          <div class="mode-card game-card" data-game="mw3">
+            <div class="mode-icon"><img src="https://cdn2.steamgriddb.com/file/sgdb-cdn/icon/d8732349cbe3ba46021a86345bb98c4c/32/256x256.png" alt="MW3" height="60"></div>
+            <div class="mode-title">MW3</div>
+          </div>
+          <div class="mode-card game-card active" data-game="bo6">
+            <div class="mode-icon"><img src="https://windowsclub.com.br/wp-content/uploads/2024/05/call-of-duty-black-ops-6.jpg" alt="BO6" height="60"></div>
+            <div class="mode-title">BO6</div>
+          </div>
+          <div class="mode-card game-card" data-game="mw2">
+            <div class="mode-icon"><img src="https://www.gamespot.com/a/uploads/screen_kubrick/1179/11799911/3970376-screenshot2022-04-28at1.24.23pm.png" alt="MW2" height="60"></div>
+            <div class="mode-title">MW2</div>
+          </div>
+        </div>
+        <input type="hidden" id="game-selection" value="bo6">
+      </div>
+
+      <div class="form-group">
+        <label for="game-mode"><i class="fas fa-users"></i> Modo de Juego</label>
+        <div class="mode-cards" id="game-mode-cards">
+          <div class="mode-card" data-mode="multiplayer">
+            <div class="mode-icon"><i class="fas fa-users"></i></div>
+            <div class="mode-title">Multijugador</div>
+            <div class="mode-description">5 Bots por Linea</div>
+          </div>
+          <div class="mode-card" data-mode="warzone">
+            <div class="mode-icon"><i class="fas fa-crosshairs"></i></div>
+            <div class="mode-title">Warzone</div>
+            <div class="mode-description">4 Bots por Linea</div>
+          </div>
+          <div class="mode-card" data-mode="cdl">
+            <div class="mode-icon"><i class="fas fa-trophy"></i></div>
+            <div class="mode-title">CDL Ranked</div>
+            <div class="mode-description">4 Bots por Linea</div>
+          </div>
+        </div>
+        <select id="game-mode" class="form-control" style="display: none;">
+          <option value="multiplayer">Multiplayer</option>
+          <option value="warzone">Warzone</option>
+          <option value="cdl">CDL Ranked</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="view-count"><i class="fas fa-desktop"></i> Numero de Bots: <span id="view-count-value">10</span></label>
+        <input type="range" class="form-control" id="view-count" min="1" max="44" value="10">
+      </div>
+      
+      <div class="button-group">
+        <button id="start-button" class="btn-start">
+          <i class="fas fa-play-circle"></i> Iniciar
+        </button>
+        <button id="default-button" class="btn-default">
+          <i class="fas fa-undo"></i> Reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Elementos de la UI ---
+      const gameModeSelect = document.getElementById('game-mode');
+      const gameModeCards = document.querySelectorAll('#game-mode-cards .mode-card');
+      
+      const gameSelectionInput = document.getElementById('game-selection');
+      const gameSelectionCards = document.querySelectorAll('#game-selection-cards .game-card');
+
+      const viewCountInput = document.getElementById('view-count');
+      const viewCountValue = document.getElementById('view-count-value');
+      
+      const startButton = document.getElementById('start-button');
+      const defaultButton = document.getElementById('default-button');
+
+      // --- Valores por defecto (Actualizado game: 'bo6') ---
+      const defaultSettings = {
+        gameMode: 'multiplayer',
+        game: 'bo6',
+        viewCount: 10
+      };
+
+      // --- Funciones ---
+
+      // Cargar configuraciones guardadas o aplicar por defecto
+      function loadSettings() {
+        let settings = defaultSettings;
+        try {
+          const savedSettings = localStorage.getItem('userSettings');
+          if (savedSettings) {
+            settings = { ...defaultSettings, ...JSON.parse(savedSettings) };
+          }
+        } catch (error) {
+          console.error('Error loading settings, using defaults:', error);
+        }
+        
+        applySettings(settings);
+      }
+
+      // Guardar configuraciones en localStorage
+      function saveSettings() {
+        try {
+          const settings = {
+            gameMode: gameModeSelect.value,
+            game: gameSelectionInput.value,
+            viewCount: parseInt(viewCountInput.value)
+          };
+          localStorage.setItem('userSettings', JSON.stringify(settings));
+        } catch (error) {
+          console.error('Error saving settings:', error);
+        }
+      }
+
+      // Aplicar configuraciones a la UI
+      function applySettings(settings) {
+        // Aplicar modo de juego
+        gameModeSelect.value = settings.gameMode;
+        gameModeCards.forEach(card => {
+          card.classList.toggle('active', card.dataset.mode === settings.gameMode);
+        });
+
+        // Aplicar juego
+        gameSelectionInput.value = settings.game;
+        gameSelectionCards.forEach(card => {
+          card.classList.toggle('active', card.dataset.game === settings.game);
+        });
+
+        // Aplicar número de vistas
+        viewCountInput.value = settings.viewCount;
+        viewCountValue.textContent = settings.viewCount;
+      }
+
+      // --- Event Listeners ---
+
+      // Listener para las tarjetas de MODO DE JUEGO
+      gameModeCards.forEach(card => {
+        card.addEventListener('click', () => {
+          if (card.dataset.mode) {
+            gameModeSelect.value = card.dataset.mode;
+            gameModeCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            saveSettings();
+          }
+        });
+      });
+
+      // Listener para las tarjetas de JUEGO
+      gameSelectionCards.forEach(card => {
+        card.addEventListener('click', () => {
+          if (card.dataset.game && !card.classList.contains('coming-soon')) {
+            gameSelectionInput.value = card.dataset.game;
+            gameSelectionCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            saveSettings();
+          }
+        });
+      });
+
+      // Listener para el slider
+      viewCountInput.addEventListener('input', () => {
+        viewCountValue.textContent = viewCountInput.value;
+        // Guardar al soltar el ratón
+      });
+      viewCountInput.addEventListener('change', saveSettings);
+
+      // Listener para el botón 'Start Session'
+      startButton.addEventListener('click', () => {
+        const config = {
+          mode: gameModeSelect.value,
+          viewCount: parseInt(viewCountInput.value),
+          game: gameSelectionInput.value
+        };
+        
+        startButton.classList.add('clicked');
+        
+        if (window.electronAPI && window.electronAPI.startSession) {
+          window.electronAPI.startSession(config);
+        } else {
+          console.error('electronAPI.startSession no está disponible!');
+        }
+        
+        setTimeout(() => {
+          startButton.classList.remove('clicked');
+        }, 300);
+      });
+
+      // Listener para el botón 'Default'
+      defaultButton.addEventListener('click', () => {
+        applySettings(defaultSettings);
+        saveSettings();
+      });
+
+      // --- Inicialización ---
+      loadSettings();
+    });
+  </script>
+</body>
+</html>

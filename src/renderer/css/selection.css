@@ -1,0 +1,309 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0f0f1a;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  /* Fondo degradado oscuro para el efecto de vidrio */
+  background: linear-gradient(-45deg, #0a0e14, #101520, #0a0e14, #1a202c);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* Brillos sutiles en el fondo */
+.bg-glow::before, .bg-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.1;
+}
+
+.bg-glow::before {
+  background: #00eeff; /* Teal */
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  animation: float 10s ease-in-out infinite;
+}
+
+.bg-glow::after {
+  background: #00ff88; /* Verde */
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -100px;
+  animation: float 14s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.container {
+  /* Efecto de vidrio (Mica/Acrylic) */
+  background-color: rgba(20, 26, 36, 0.6); /* Fondo oscuro semitransparente */
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  
+  border: 1px solid rgba(0, 238, 255, 0.3); /* Borde Teal */
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 700px; /* Un poco más ancho para 3 tarjetas */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: #00eeff; /* Teal brillante */
+  font-size: 2rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 238, 255, 0.7);
+  letter-spacing: 1px;
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #00eeff; /* Teal */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+label .fas {
+  font-size: 1.2rem;
+}
+
+/* Contenedor de tarjetas */
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Estilo de tarjeta base */
+.mode-card {
+  background-color: rgba(10, 15, 25, 0.7);
+  border: 2px solid #2a3b4f; /* Borde oscuro */
+  border-radius: 10px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.mode-card:hover {
+  border-color: #00eeff;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 238, 255, 0.1);
+}
+
+/* Tarjeta activa */
+.mode-card.active {
+  background-color: #122a3b; /* Fondo más claro */
+  border-color: #00eeff; /* Borde Teal */
+  box-shadow: 0 0 15px rgba(0, 238, 255, 0.5); /* Sombra Teal */
+}
+
+.mode-card.active .mode-title {
+  color: #00eeff;
+}
+
+/* Tarjeta "Coming Soon" */
+.mode-card.coming-soon {
+  border-style: dashed;
+  border-color: #4a5e78;
+  color: #6e84a0;
+  cursor: not-allowed;
+}
+
+.mode-card.coming-soon:hover {
+  border-color: #4a5e78;
+  transform: none;
+  box-shadow: none;
+}
+
+.mode-card.coming-soon .mode-title {
+  color: #6e84a0;
+}
+
+.mode-card .mode-icon {
+  font-size: 2rem;
+  color: #00eeff;
+  margin-bottom: 1rem;
+  height: 60px; /* Altura fija para la imagen/icono */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-card .mode-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.mode-card .mode-description {
+  font-size: 0.8rem;
+  color: #8a9fba; /* Color de texto secundario */
+}
+
+/* Estilo del Slider */
+.form-group label[for="view-count"] {
+  color: #ffffff; /* Blanco para el texto "NUMBER OF VIEWS" */
+  text-transform: none;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+#view-count-value {
+  color: #00eeff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-left: 8px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: #1c2a3a;
+  outline: none;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+/* Estilo del "thumb" (control deslizante) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00eeff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 238, 255, 0.7);
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00eeff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 238, 255, 0.7);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* Grupo de botones inferior */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-start,
+.btn-default {
+  flex: 1; /* Ocupan el mismo espacio */
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botón Start Session */
+#start-button {
+  background-color: #27a84a; /* Verde */
+  color: #ffffff;
+  border: 1px solid #3cff7b;
+}
+
+#start-button:hover {
+  background-color: #32d05d;
+  box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Botón Default */
+#default-button {
+  background-color: #3a4a5f; /* Gris azulado oscuro */
+  color: #cdd6f4;
+  border: 1px solid #5a6e8a;
+}
+
+#default-button:hover {
+  background-color: #4f6480;
+  transform: translateY(-2px);
+}
+
+/* Efecto clic en botón */
+.btn-start.clicked,
+.btn-default.clicked {
+  transform: scale(0.98);
+  box-shadow: none;
+}
